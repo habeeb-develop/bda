@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Searchable book database with personal collections and recommendations"
+    />
+
+    <title>Confide Academy - Your Personal Book Database</title>
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Skip to main content (accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header/Navigation -->
+    <header id="app-header" class="header">
+      <div class="header-container">
+        <!-- Logo -->
+        <div class="logo">
+          <h1>📚 Confide Academy</h1>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+          <div class="search-wrapper">
+            <input
+              type="text"
+              id="search-input"
+              class="search-input"
+              placeholder="Search by title, author..."
+              aria-label="Search for books"
+            />
+            <button
+              id="search-clear"
+              class="search-clear"
+              aria-label="Clear search"
+            >
+              ✕
+            </button>
+            <div
+              id="autocomplete-list"
+              class="autocomplete-list"
+              role="listbox"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu" aria-label="Main navigation">
+          <button class="nav-item active" data-view="browse">Browse</button>
+          <button class="nav-item" data-view="favorites">Favorites</button>
+          <button class="nav-item" data-view="watchlist">Reading List</button>
+          <button class="nav-item" data-view="stats">Statistics</button>
+        </nav>
+
+        <!-- Right Side Controls -->
+        <div class="header-controls">
+          <button
+            id="dark-mode-toggle"
+            class="icon-button"
+            aria-label="Toggle dark mode"
+          >
+            🌙
+          </button>
+          <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">
+            ☰
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="main-content">
+      <!-- Filter & Sort Sidebar -->
+      <aside id="filter-panel" class="filter-panel">
+        <div class="filter-header">
+          <h2>Filters & Sort</h2>
+          <button id="filter-close" class="filter-close">✕</button>
+        </div>
+
+        <!-- Genre Filter -->
+        <div class="filter-group">
+          <label for="genre-select">Genre</label>
+          <select id="genre-select" multiple aria-label="Filter by genre">
+            <option value="">All Genres</option>
+            <option value="fiction">Fiction</option>
+            <option value="mystery">Mystery</option>
+            <option value="science-fiction">Science Fiction</option>
+            <option value="fantasy">Fantasy</option>
+            <option value="romance">Romance</option>
+            <option value="non-fiction">Non-Fiction</option>
+            <option value="biography">Biography</option>
+            <option value="history">History</option>
+          </select>
+        </div>
+
+        <!-- Year Range Filter -->
+        <div class="filter-group">
+          <label for="year-min">Year Range</label>
+          <div class="year-inputs">
+            <input
+              type="number"
+              id="year-min"
+              placeholder="From"
+              min="1000"
+              max="2099"
+            />
+            <input
+              type="number"
+              id="year-max"
+              placeholder="To"
+              min="1000"
+              max="2099"
+            />
+          </div>
+        </div>
+
+        <!-- Rating Filter -->
+
+        <!-- Year Range Filter -->
+        <div class="filter-group">
+          <label for="year-min">Year Range</label>
+          <div class="year-inputs">
+            <input
+              type="number"
+              id="year-min"
+              placeholder="From"
+              min="1000"
+              max="2099"
+            />
+            <input
+              type="number"
+              id="year-max"
+              placeholder="To"
+              min="1000"
+              max="2099"
+            />
+          </div>
+        </div>
+
+        <!-- Rating Filter -->
+        <div class="filter-group">
+          <label for="rating-min">Minimum Rating</label>
+          <input
+            type="range"
+            id="rating-min"
+            min="0"
+            max="5"
+            step="0.5"
+            value="0"
+            aria-label="Filter by minimum rating"
+          />
+          <span id="rating-value">0+</span>
+        </div>
+
+        <!-- Language Filter (optional) -->
+        <div class="filter-group">
+          <label for="language-select">Language</label>
+          <select id="language-select" aria-label="Filter by language">
+            <option value="">All Languages</option>
+            <option value="en">English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+          </select>
+        </div>
+
+        <!-- Sort Options -->
+        <div class="filter-group">
+          <label for="sort-select">Sort By</label>
+          <select id="sort-select" aria-label="Sort results">
+            <option value="relevance">Relevance</option>
+            <option value="title-asc">Title (A-Z)</option>
+            <option value="title-desc">Title (Z-A)</option>
+            <option value="date-newest">Newest First</option>
+            <option value="date-oldest">Oldest First</option>
+            <option value="rating-high">Rating (High to Low)</option>
+            <option value="rating-low">Rating (Low to High)</option>
+          </select>
+        </div>
+
+        <!-- Active Filters Display -->
+        <div id="active-filters" class="active-filters"></div>
+
+        <!-- Clear All Button -->
+        <button id="clear-filters" class="btn-secondary full-width">
+          Clear All Filters
+        </button>
+      </aside>
+
+      <!-- Toggle Filter Button (Mobile) -->
+      <button
+        id="filter-toggle"
+        class="filter-toggle"
+        aria-label="Toggle filters"
+      >
+        ⚙️ Filters
+      </button>
+
+      <!-- Content Container -->
+      <section id="content-container" class="content-container">
+        <!-- Browse View -->
+        <div id="browse-view" class="view-section active">
+          <!-- View Options -->
+          <div class="view-controls">
+            <button
+              class="view-option active"
+              data-view="grid"
+              aria-label="Grid view"
+            >
+              ⊞ Grid
+            </button>
+            <button class="view-option" data-view="list" aria-label="List view">
+              ≡ List
+            </button>
+          </div>
+
+          <!-- Loading State -->
+          <div id="loading-state" class="loading-state" style="display: none">
+            <div class="skeleton-grid">
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+              <div class="skeleton-card"></div>
+            </div>
+          </div>
+
+          <!-- Results Container -->
+          <div id="results-container" class="res Idris A. Alamutu 17:03
+          <!-- Results Container -->
+          <div id="results-container" class="results-container grid-view">
+            <!-- Item cards will be inserted here -->
+          </div>
+
+          <!-- Empty State -->
+          <div id="empty-state" class="empty-state" style="display: none">
+            <div class="empty-icon">📚</div>
+            <h3>No books found</h3>
+            <p>Try adjusting your search or filters</p>
+          </div>
+
+          <!-- Error State -->
+          <div id="error-state" class="error-state" style="display: none">
+            <div class="error-icon">⚠️</div>
+            <h3>Oops! Something went wrong</h3>
+            <p id="error-message"></p>
+            <button id="retry-button" class="btn-primary">Try Again</button>
+          </div>
+
+          <!-- Pagination -->
+          <div id="pagination" class="pagination" style="display: none">
+            <button id="prev-page" class="btn-secondary">← Previous</button>
+            <span id="page-info">Page 1 of 1</span>
+            <button id="next-page" class="btn-secondary">Next →</button>
+          </div>
+        </div>
+
+        <!-- Favorites View -->
+        <div id="favorites-view" class="view-section">
+          <h2>My Favorites</h2>
+          <div id="favorites-container" class="results-container grid-view">
+            <!-- Favorite items will be inserted here -->
+          </div>
+          <div id="favorites-empty" class="empty-state">
+            <div class="empty-icon">❤️</div>
+            <h3>No favorites yet</h3>
+            <p>Start adding books to your favorites!</p>
+          </div>
+        </div>
+
+        <!-- Watchlist/Reading List View -->
+        <div id="watchlist-view" class="view-section">
+          <h2>Reading List</h2>
+          <div id="watchlist-container" class="results-container grid-view">
+            <!-- Watchlist items will be inserted here -->
+          </div>
+          <div id="watchlist-empty" class="empty-state">
+            <div class="empty-icon">📖</div>
+            <h3>Your reading list is empty</h3>
+            <p>Add books to start building your list</p>
+          </div>
+        </div>
+
+        <!-- Statistics View -->
+        <div id="stats-view" class="view-section">
+          <h2>Your Statistics</h2>
+          <div id="stats-container" class="stats-grid">
+            <!-- Stats will be inserted here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="modal" style="display: none">
+      <div class="modal-content">
+        <button id="modal-close" class="modal-close" aria-label="Close details">
+          ✕
+        </button>
+        <div id="detail-content" class="detail-content">
+          <!-- Detail content will be inserted here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2024 Confide Academy. Built with ❤️ for book lovers.</p>
+      <p>
+        Powered by
+        <a href="https://developers.google.com/books" target="_blank"
+          >Google Books API</a>
+        
+      </p>
+    </footer>
+
+    
+    <script src="/js/API/apiClient.js"></script>
+    <script src="/js/components/Collections.js"></script>
+    <script src="/js/components/Detailview.js"></script>
+    <script src="/js/components/Header.js"></script>
+    <script src="/js/components/SearchResults.js"></script>
+    <script src="/js/components/Statistics.js"></script>
+    <script src="/js/services/StorageService.js"></script>
+    <script src="/js/utils/formatters.js"></script>
+    <script src="/js/utils/helpers.js"></script>
+    <script src="/js/constants.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>
